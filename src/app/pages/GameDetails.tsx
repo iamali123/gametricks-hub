@@ -1,3 +1,4 @@
+import React from 'react';
 import { useParams, useNavigate } from 'react-router';
 import { ArrowLeft, Star, Package, Hammer, AlertCircle } from 'lucide-react';
 import { Button } from '../components/ui/button';

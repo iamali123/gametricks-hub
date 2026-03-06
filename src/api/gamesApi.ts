@@ -52,6 +52,7 @@ function recordToGame(record: { id: string; fields: AirtableGameFields }): CmsGa
     thumbnail: firstAttachmentUrl(f.Thumbnail),
     platformId: toAppPlatformId(rawPlatformId) || rawPlatformId,
     description: f.Description,
+    airtableRecordId: record.id,
   };
 }
 
@@ -102,9 +103,8 @@ export async function fetchAllGames(): Promise<CmsGame[]> {
 }
 
 /**
- * Fetch game items for a game by slug or id.
- * Uses "Game Slug" field on Game Items table (filterByFormula) so only that game's items are fetched.
- * If your base uses a different field name, change GAME_SLUG_FIELD below.
+ * Fetch game items for a game by slug.
+ * Filters by "Game Slug" field (single line text) – value must match the game's Slug exactly.
  */
 const GAME_SLUG_FIELD = 'Game Slug';
 
